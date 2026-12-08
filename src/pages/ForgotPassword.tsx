@@ -2,7 +2,7 @@ import { FormEvent, useState } from "react";
 import { Link } from "react-router-dom";
 import AuthShell from "../components/AuthShell";
 import Field from "../components/Field";
-import { isEmail, PHASE2_NOTICE } from "../lib";
+import { isEmail, NOT_READY_NOTICE } from "../lib/utils";
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");
@@ -13,7 +13,7 @@ export default function ForgotPassword() {
     e.preventDefault();
     if (!isEmail(email)) { setError("Enter a valid email address."); setNotice(""); return; }
     setError("");
-    setNotice(PHASE2_NOTICE);
+    setNotice(NOT_READY_NOTICE);
   }
 
   return (
